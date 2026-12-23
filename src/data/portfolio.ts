@@ -133,7 +133,6 @@ export const skillGroups = [
 export type WorkHighlight = {
   title: string;
   area: string;
-  icon: "health" | "ai" | "table" | "bell" | "refresh";
   description: string;
   tags: string[];
 };
@@ -165,7 +164,6 @@ export const experience = {
     {
       title: "Plataforma de salud para pacientes",
       area: "Salud",
-      icon: "health",
       description:
         "API en ASP.NET Core, app móvil en .NET MAUI para Android e iOS, web del paciente y un portal público en React con buscador de centros de salud y medicamentos. Implementé la carga de recetas y estudios con extracción automática de datos, el acceso con Azure AD B2C y enlaces protegidos para compartir información médica.",
       tags: ["ASP.NET Core", ".NET MAUI", "React", "Document Intelligence", "Azure OpenAI", "AD B2C"],
@@ -173,7 +171,6 @@ export const experience = {
     {
       title: "Asistente corporativo con IA generativa",
       area: "IA",
-      icon: "ai",
       description:
         "Chat interno sobre agentes de Azure AI Foundry, con login por Entra ID, historial, carga de archivos y datos de negocio integrados desde varios sistemas. Expone una API para otras aplicaciones y un servidor MCP.",
       tags: ["AI Foundry", "Agentes", "MCP", "Entra ID", ".NET", "React"],
@@ -181,7 +178,6 @@ export const experience = {
     {
       title: "Portal de datos para el sector financiero",
       area: "Finanzas",
-      icon: "table",
       description:
         "Como desarrollador principal, convertí un proceso manual en un portal que pide datos a unas 15 empresas con plantillas Excel versionadas. Un motor de validación en el servidor distingue errores de advertencias y reemplaza las macros.",
       tags: ["Angular", ".NET 10", "Minimal APIs", "Azure SQL", "Blob Storage"],
@@ -189,7 +185,6 @@ export const experience = {
     {
       title: "Notificaciones y aprobaciones",
       area: "Plataforma",
-      icon: "bell",
       description:
         "Diseñé desde cero un servicio central de notificaciones con scheduler y envío por email o webhook, ya en producción e integrado con dos sistemas, y una matriz de aprobaciones con reglas de negocio configurables.",
       tags: [".NET", "Scheduler", "Webhooks", "Entra ID"],
@@ -197,7 +192,6 @@ export const experience = {
     {
       title: "Modernización de un sistema de gestión",
       area: "Migración",
-      icon: "refresh",
       description:
         "Migré el frontend de un sistema de proyectos y horas de Angular 16 a 21 y el backend a .NET 10, y adecué el código a los controles de seguridad de Veracode.",
       tags: ["Angular 21", ".NET 10", "Veracode"],

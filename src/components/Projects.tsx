@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { projects } from "@/data/portfolio";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
 
 const ALL = "Todos";
 const filters = [ALL, "React", "TypeScript", "React Native", ".NET", "Node"];
@@ -17,20 +18,27 @@ export default function Projects() {
   );
 
   return (
-    <section id="proyectos" className="relative py-24 sm:py-32">
+    <section id="proyectos" className="py-24 sm:py-32">
       <div className="container">
-        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="section-label">02 · Proyectos personales</p>
-            <h2 className="section-title mt-3">Cosas que construí</h2>
-            <p className="mt-4 text-zinc-400">
-              Lo que construyo por mi cuenta, fuera del trabajo con clientes: apps local-first en
-              TypeScript, sistemas en .NET y mobile con React Native. Los que tienen demo están
-              online y se pueden probar ahora.
-            </p>
-          </div>
+        <SectionHeading
+          index="02"
+          label="Proyectos personales"
+          aside={`${projects.length} proyectos`}
+          title={
+            <>
+              Cosas que construí <em className="italic text-clay">por mi cuenta</em>
+            </>
+          }
+          intro="Fuera del trabajo con clientes: apps local-first en TypeScript, sistemas en .NET y mobile con React Native. Los que dicen “en vivo” se pueden probar ahora."
+        />
 
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tecnología">
+        <Reveal>
+          <div
+            className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-ink/15 pb-3"
+            role="group"
+            aria-label="Filtrar por tecnología"
+          >
+            <span className="eyebrow mr-2">Filtrar</span>
             {filters.map((tech) => {
               const count =
                 tech === ALL ? projects.length : projects.filter((project) => project.tags.includes(tech)).length;
@@ -41,23 +49,24 @@ export default function Projects() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setFilter(tech)}
-                  className={`rounded-full px-3.5 py-1.5 text-sm transition ${
-                    selected
-                      ? "bg-accent text-ink-950"
-                      : "bg-white/[0.04] text-zinc-400 ring-1 ring-white/10 hover:text-white"
+                  className={`relative text-sm transition-colors ${
+                    selected ? "text-ink" : "text-ink-500 hover:text-ink"
                   }`}
                 >
                   {tech}
-                  <span className={`ml-1.5 font-mono text-xs ${selected ? "text-ink-950/60" : "text-zinc-600"}`}>
-                    {count}
-                  </span>
+                  <sup className="ml-0.5 font-mono text-[10px] text-clay">{count}</sup>
+                  <span
+                    className={`absolute -bottom-[13px] left-0 h-0.5 bg-clay transition-all duration-300 ${
+                      selected ? "w-full" : "w-0"
+                    }`}
+                  />
                 </button>
               );
             })}
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
           {visible.map((project, index) => (
             <Reveal key={`${filter}-${project.slug}`} delay={(index % 3) * 90} className="h-full">
               <ProjectCard project={project} priority={index < 3 && filter === ALL} />

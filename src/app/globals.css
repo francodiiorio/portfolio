@@ -6,68 +6,75 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
-    @apply bg-ink-950 font-sans text-zinc-300 antialiased;
+    @apply bg-paper font-sans text-ink-700 antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* Grano de papel muy sutil sobre todo el sitio. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
-    @apply bg-accent/30 text-white;
+    @apply bg-clay text-paper;
   }
 
   :focus-visible {
-    @apply rounded-md outline-none ring-2 ring-accent ring-offset-2 ring-offset-ink-950;
+    @apply rounded-sm outline-none ring-2 ring-clay ring-offset-2 ring-offset-paper;
   }
 }
 
 @layer components {
-  .section-label {
-    @apply font-mono text-xs uppercase tracking-[0.25em] text-accent;
+  .display {
+    @apply font-display tracking-[-0.02em] text-ink;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
   }
 
-  .section-title {
-    @apply font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl;
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition duration-200;
   }
 
   .btn-primary {
-    @apply btn bg-accent text-ink-950 hover:bg-accent-light;
+    @apply btn bg-ink text-paper hover:bg-clay;
   }
 
-  .btn-ghost {
-    @apply btn border border-white/10 text-zinc-200 hover:border-accent/50 hover:text-white;
+  .btn-outline {
+    @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper;
   }
 
-  .chip {
-    @apply rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-400;
+  .link {
+    @apply underline decoration-ink/25 decoration-1 underline-offset-[5px] transition-colors hover:text-clay hover:decoration-clay;
   }
 }
 
 /* Contenido que entra al hacer scroll (ver components/Reveal.tsx). */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(18px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: none;
-}
-
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
 }
 
 @media (prefers-reduced-motion: reduce) {

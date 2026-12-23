@@ -16,21 +16,22 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "80px",
-          background: "radial-gradient(circle at 80% 20%, #1c3a3c 0%, #05090a 55%)",
-          color: "#ffffff",
-          fontFamily: "sans-serif",
+          background: "#f4efe6",
+          color: "#17140f",
+          fontFamily: "serif",
+          borderBottom: "24px solid #b4532a",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, color: "#76abae", letterSpacing: 6 }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#b4532a", letterSpacing: 6, fontFamily: "monospace" }}>
           PORTFOLIO
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>{profile.name}</div>
-          <div style={{ fontSize: 40, color: "#a1a1aa", marginTop: 12 }}>
+          <div style={{ fontSize: 110, fontWeight: 400, letterSpacing: -3 }}>{profile.name}</div>
+          <div style={{ fontSize: 38, color: "#3d372e", marginTop: 16, fontFamily: "sans-serif" }}>
             {`${profile.role} · .NET · Angular · React · Azure`}
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#71717a" }}>{profile.location}</div>
+        <div style={{ display: "flex", fontSize: 24, color: "#6b6357", fontFamily: "monospace" }}>{profile.location}</div>
       </div>
     ),
     size,
