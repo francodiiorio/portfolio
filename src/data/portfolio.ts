@@ -113,33 +113,113 @@ export const projects: Project[] = [
 
 export const skillGroups = [
   {
-    title: "Lenguajes",
-    items: ["TypeScript", "JavaScript", "C#", "Python", "Java", "SQL"],
+    title: "Backend",
+    items: ["C#", ".NET 8–10", "ASP.NET Core", "Entity Framework Core", "Minimal APIs", "Node.js"],
   },
   {
-    title: "Frontend",
-    items: ["React", "Next.js", "React Native", "Tailwind CSS", "Vite", "Zustand"],
+    title: "Frontend y mobile",
+    items: ["Angular", "React", "TypeScript", "Blazor", "Tailwind CSS", ".NET MAUI", "React Native"],
   },
   {
-    title: "Backend y datos",
-    items: [".NET", "Node.js", "Express", "SQL Server", "MySQL", "MongoDB", "Firestore", "IndexedDB"],
+    title: "Cloud e IA",
+    items: ["Azure", "AI Foundry", "Azure OpenAI", "Document Intelligence", "Entra ID", "AD B2C", "MCP"],
   },
   {
-    title: "Calidad y herramientas",
-    items: ["Vitest", "Playwright", "Testing Library", "Git", "Docker", "Azure", "Vercel"],
+    title: "Datos y herramientas",
+    items: ["SQL Server", "Azure SQL", "MongoDB", "Power BI", "Docker", "Azure DevOps", "Git", "Vitest", "Veracode"],
   },
 ];
+
+export type WorkHighlight = {
+  title: string;
+  area: string;
+  icon: "health" | "ai" | "table" | "bell" | "refresh";
+  description: string;
+  tags: string[];
+};
+
+export const experience = {
+  company: "BeON Consulting",
+  role: "Consultor · Desarrollador Full Stack",
+  period: "Ago 2024 – Actualidad",
+  start: new Date(2024, 7, 1),
+  location: "Buenos Aires, Argentina",
+  summary:
+    "Llevo de punta a punta proyectos de software a medida para clientes de salud, finanzas, consumo masivo y servicios profesionales, varios en paralelo: relevamiento con el área usuaria, arquitectura, API en .NET, frontend en Angular o React y app móvil en .NET MAUI.",
+  stack: [
+    "C#",
+    ".NET 8–10",
+    "ASP.NET Core",
+    "EF Core",
+    "Angular",
+    "React",
+    "TypeScript",
+    ".NET MAUI",
+    "Blazor",
+    "SQL Server",
+    "Azure",
+    "Docker",
+    "Power BI",
+  ],
+  highlights: [
+    {
+      title: "Plataforma de salud para pacientes",
+      area: "Salud",
+      icon: "health",
+      description:
+        "API en ASP.NET Core, app móvil en .NET MAUI para Android e iOS, web del paciente y un portal público en React con buscador de centros de salud y medicamentos. Implementé la carga de recetas y estudios con extracción automática de datos, el acceso con Azure AD B2C y enlaces protegidos para compartir información médica.",
+      tags: ["ASP.NET Core", ".NET MAUI", "React", "Document Intelligence", "Azure OpenAI", "AD B2C"],
+    },
+    {
+      title: "Asistente corporativo con IA generativa",
+      area: "IA",
+      icon: "ai",
+      description:
+        "Chat interno sobre agentes de Azure AI Foundry, con login por Entra ID, historial, carga de archivos y datos de negocio integrados desde varios sistemas. Expone una API para otras aplicaciones y un servidor MCP.",
+      tags: ["AI Foundry", "Agentes", "MCP", "Entra ID", ".NET", "React"],
+    },
+    {
+      title: "Portal de datos para el sector financiero",
+      area: "Finanzas",
+      icon: "table",
+      description:
+        "Como desarrollador principal, convertí un proceso manual en un portal que pide datos a unas 15 empresas con plantillas Excel versionadas. Un motor de validación en el servidor distingue errores de advertencias y reemplaza las macros.",
+      tags: ["Angular", ".NET 10", "Minimal APIs", "Azure SQL", "Blob Storage"],
+    },
+    {
+      title: "Notificaciones y aprobaciones",
+      area: "Plataforma",
+      icon: "bell",
+      description:
+        "Diseñé desde cero un servicio central de notificaciones con scheduler y envío por email o webhook, ya en producción e integrado con dos sistemas, y una matriz de aprobaciones con reglas de negocio configurables.",
+      tags: [".NET", "Scheduler", "Webhooks", "Entra ID"],
+    },
+    {
+      title: "Modernización de un sistema de gestión",
+      area: "Migración",
+      icon: "refresh",
+      description:
+        "Migré el frontend de un sistema de proyectos y horas de Angular 16 a 21 y el backend a .NET 10, y adecué el código a los controles de seguridad de Veracode.",
+      tags: ["Angular 21", ".NET 10", "Veracode"],
+    },
+  ] satisfies WorkHighlight[],
+  more: [
+    "Tableros de Power BI con Power Query y DAX",
+    "Mantenimiento de una plataforma legal multiempresa en Blazor",
+    "Taller de adopción de IA para equipos de negocio",
+  ],
+};
 
 export const education = [
   {
     title: "Ingeniería en Informática",
     place: "UCEMA · CABA",
-    status: "En curso",
+    status: "Egreso previsto 2027",
     current: true,
   },
   {
     title: "Analista de Sistemas",
-    place: "Escuela ORT · CABA",
+    place: "ORT Argentina · CABA",
     status: "Recibido 2024",
     current: false,
   },
@@ -147,6 +227,7 @@ export const education = [
 
 export const navLinks = [
   { id: "inicio", label: "Inicio" },
+  { id: "experiencia", label: "Experiencia" },
   { id: "proyectos", label: "Proyectos" },
   { id: "sobre-mi", label: "Sobre mí" },
   { id: "contacto", label: "Contacto" },

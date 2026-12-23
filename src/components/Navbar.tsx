@@ -103,7 +103,7 @@ export default function Navbar() {
           >
             <LinkedinIcon className="h-5 w-5" />
           </a>
-          <a href={profile.cv} download="Franco Di Iorio - CV.pdf" className="btn-ghost ml-2 py-2">
+          <a href={profile.cv} download="Franco Di Iorio - CV 2026.pdf" className="btn-ghost ml-2 py-2">
             <DownloadIcon className="h-4 w-4" />
             CV
           </a>
@@ -143,7 +143,7 @@ export default function Navbar() {
             </li>
           ))}
           <li className="mt-4 flex items-center gap-3 px-4">
-            <a href={profile.cv} download="Franco Di Iorio - CV.pdf" tabIndex={open ? 0 : -1} className="btn-primary">
+            <a href={profile.cv} download="Franco Di Iorio - CV 2026.pdf" tabIndex={open ? 0 : -1} className="btn-primary">
               <DownloadIcon className="h-4 w-4" />
               Descargar CV
             </a>

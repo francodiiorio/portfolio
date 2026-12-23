@@ -21,11 +21,12 @@ export default function Projects() {
       <div className="container">
         <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="section-label">01 · Proyectos</p>
+            <p className="section-label">02 · Proyectos personales</p>
             <h2 className="section-title mt-3">Cosas que construí</h2>
             <p className="mt-4 text-zinc-400">
-              De apps local-first en TypeScript a sistemas en .NET y mobile con React Native. Los
-              que tienen demo están online y se pueden probar ahora.
+              Lo que construyo por mi cuenta, fuera del trabajo con clientes: apps local-first en
+              TypeScript, sistemas en .NET y mobile con React Native. Los que tienen demo están
+              online y se pueden probar ahora.
             </p>
           </div>
 

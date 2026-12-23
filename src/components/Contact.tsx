@@ -33,7 +33,7 @@ export default function Contact() {
       <div className="absolute bottom-[-30%] left-1/2 -z-10 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[140px]" />
       <div className="container">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="section-label">03 · Contacto</p>
+          <p className="section-label">04 · Contacto</p>
           <h2 className="section-title mt-3 sm:text-6xl">¿Trabajamos juntos?</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-zinc-400">
             Hoy trabajo como developer, pero siempre estoy abierto a proyectos freelance y a

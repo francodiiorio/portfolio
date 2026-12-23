@@ -13,7 +13,7 @@ const greetings = [
 
 const terminalScript = [
   { command: "whoami", output: "franco · full stack dev" },
-  { command: "cat stack.txt", output: "react · ts · node · .net" },
+  { command: "cat stack.txt", output: ".net · angular · react · azure" },
   { command: "uptime", output: "cafés: 3 · bugs: 0" },
 ];
 

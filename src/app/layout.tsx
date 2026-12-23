@@ -12,7 +12,7 @@ const display = Space_Grotesk({
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const description =
-  "Desarrollador Full Stack en Buenos Aires. Construyo aplicaciones web y mobile con React, TypeScript, Node y .NET.";
+  "Desarrollador Full Stack en Buenos Aires, especializado en .NET, Angular, React y Azure. Aplicaciones web, móviles y soluciones de IA generativa de punta a punta.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   description,
   authors: [{ name: profile.name, url: profile.socials.github }],
-  keywords: ["Franco Di Iorio", "Full Stack", "React", "TypeScript", "Next.js", ".NET", "Portfolio"],
+  keywords: ["Franco Di Iorio", "Full Stack", ".NET", "C#", "Angular", "React", "TypeScript", "Azure", "IA generativa", "Portfolio"],
   openGraph: {
     type: "website",
     locale: "es_AR",

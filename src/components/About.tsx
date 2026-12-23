@@ -4,16 +4,16 @@ import Reveal from "./Reveal";
 
 const principles = [
   {
-    title: "Tipado y testeado",
-    body: "TypeScript estricto y tests con Vitest y Playwright para poder cambiar código sin miedo.",
+    title: "Cerca del usuario",
+    body: "Antes de escribir código, entiendo el problema con el área que lo vive todos los días.",
   },
   {
-    title: "Local-first cuando suma",
-    body: "Apps que funcionan offline y dejan los datos del usuario en su dispositivo.",
+    title: "IA que resuelve",
+    body: "Agentes, extracción de documentos y servidores MCP aplicados a procesos reales.",
   },
   {
     title: "De punta a punta",
-    body: "Me muevo entre la interfaz, la API y la base de datos, en JavaScript o en .NET.",
+    body: "API en .NET, frontend en Angular o React, mobile en MAUI y deploy en Azure.",
   },
 ];
 
@@ -22,19 +22,18 @@ export default function About() {
     <section id="sobre-mi" className="relative border-y border-white/5 bg-ink-900/40 py-24 sm:py-32">
       <div className="container grid gap-16 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
-          <p className="section-label">02 · Sobre mí</p>
+          <p className="section-label">03 · Sobre mí</p>
           <h2 className="section-title mt-3">Developer curioso, de los que terminan lo que empiezan.</h2>
           <div className="mt-6 space-y-4 leading-relaxed text-zinc-400">
             <p>
-              Soy Franco, desarrollador Full Stack de Buenos Aires. Empecé con el stack MERN y
-              después sumé .NET, Java y Python, así que me adapto rápido a distintos lenguajes y
-              desafíos.
+              Soy Franco, desarrollador full stack de Buenos Aires. Desde 2024 trabajo como
+              consultor en BeON Consulting, donde llevo proyectos a medida para clientes de salud,
+              finanzas, consumo masivo y servicios profesionales, muchas veces varios en paralelo.
             </p>
             <p>
-              Hoy me enfoco en React y TypeScript: construyo apps propias de punta a punta, desde
-              el modelo de datos hasta el deploy. Trabajé en equipo en varios proyectos y me
-              integro bien a cualquier grupo. En mis ratos libres me gusta el análisis de datos
-              con Pandas, R y Matplotlib.
+              Me gusta participar de todo el recorrido: relevar con el usuario, decidir la
+              arquitectura, construir y poner en producción. Fuera del trabajo sigo armando apps
+              propias en React y TypeScript, y estudio Ingeniería en Informática en UCEMA.
             </p>
           </div>
 

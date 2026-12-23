@@ -27,7 +27,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>{profile.name}</div>
           <div style={{ fontSize: 40, color: "#a1a1aa", marginTop: 12 }}>
-            {`${profile.role} · React · TypeScript · .NET`}
+            {`${profile.role} · .NET · Angular · React · Azure`}
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#71717a" }}>{profile.location}</div>
