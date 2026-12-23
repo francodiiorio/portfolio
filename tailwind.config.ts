@@ -1,41 +1,33 @@
 import type { Config } from "tailwindcss";
 
+// Cada color sale de una variable CSS (ver globals.css), así el modo oscuro los cambia todos.
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: "class",
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     container: {
       center: true,
       padding: { DEFAULT: "1.25rem", sm: "1.5rem", lg: "2.5rem" },
-      screens: { "2xl": "1240px" },
+      screens: { "2xl": "1180px" },
     },
     extend: {
       colors: {
-        // Papel: fondos y superficies.
-        paper: {
-          DEFAULT: "#f4efe6",
-          50: "#faf7f1",
-          200: "#ebe4d6",
-          300: "#ddd3c1",
-        },
-        // Tinta: texto y líneas.
-        ink: {
-          DEFAULT: "#17140f",
-          800: "#2a251e",
-          700: "#3d372e",
-          500: "#6b6357",
-          400: "#8c8476",
-        },
-        // Terracota: el único color de acento.
-        clay: {
-          DEFAULT: "#b4532a",
-          dark: "#8e3f1e",
-          light: "#e7c2aa",
-          soft: "#f0ddcc",
-        },
+        paper: v("paper"), // la hoja
+        sheet: v("sheet"), // fichas, fotos y tarjetas apoyadas sobre la hoja
+        ink: v("ink"), // títulos
+        graphite: v("graphite"), // texto corrido
+        pencil: v("pencil"), // texto secundario
+        pen: v("pen"), // birome azul: notas a mano
+        margin: v("margin"), // línea roja del margen del cuaderno
+        marker: v("marker"), // resaltador
+        coffee: "#6f4e37",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
+        hand: ["var(--font-hand)", "cursive"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       keyframes: {
@@ -60,14 +52,18 @@ const config: Config = {
           "0%, 50%": { opacity: "1" },
           "50.01%, 100%": { opacity: "0" },
         },
+        wiggle: {
+          "0%, 100%": { transform: "rotate(-3deg)" },
+          "50%": { transform: "rotate(3deg)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both",
         float: "float 7s ease-in-out infinite",
-        "spin-slower": "spin 60s linear infinite",
         twinkle: "twinkle 2.4s ease-in-out infinite",
         pop: "pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both",
         blink: "blink 1s step-end infinite",
+        wiggle: "wiggle 0.5s ease-in-out",
       },
     },
   },

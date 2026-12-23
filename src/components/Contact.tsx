@@ -2,8 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
+import { CircleMark } from "./Doodles";
 import { ArrowUpRightIcon, CheckIcon, CopyIcon } from "./Icons";
 import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+
+const lineArt: React.CSSProperties = {
+  WebkitMaskImage: "url(/perfil2.png)",
+  maskImage: "url(/perfil2.png)",
+  WebkitMaskSize: "100% 100%",
+  maskSize: "100% 100%",
+};
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -23,65 +32,77 @@ export default function Contact() {
     }
   };
 
-  const channels = [
-    { label: "LinkedIn", href: profile.socials.linkedin },
-    { label: "GitHub", href: profile.socials.github },
-  ];
-
   return (
-    <section id="contacto" className="bg-ink pb-20 pt-24 text-paper/70 sm:pt-32">
+    <section id="contacto" className="py-24 sm:py-32">
       <div className="container">
-        <Reveal>
-          <div className="flex items-baseline justify-between gap-4 border-t border-paper/40 pt-4">
-            <p className="eyebrow text-paper">
-              <span className="text-clay-light">04</span>
-              <span className="mx-2 text-paper/40">/</span>
-              Contacto
-            </p>
-            <p className="eyebrow hidden text-paper/50 sm:block">{profile.location}</p>
-          </div>
+        <SectionHeading
+          note="→ ¿charlamos?"
+          title={
+            <>
+              ¿Trabajamos{" "}
+              <span className="relative inline-block px-1">
+                juntos?
+                <CircleMark className="absolute -inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] text-margin" />
+              </span>
+            </>
+          }
+          intro="Hoy trabajo como developer, pero siempre estoy abierto a proyectos freelance y a propuestas interesantes. Si tenés una idea, un proyecto o simplemente querés charlar, escribime."
+        />
 
-          <h2 className="display mt-12 text-6xl leading-[0.95] text-paper sm:text-8xl lg:text-[8.5rem]">
-            ¿Trabajamos <em className="italic text-clay-light">juntos?</em>
-          </h2>
+        {/* Sobre de correo aéreo. */}
+        <Reveal className="mt-16">
+          <div className="mx-auto max-w-4xl -rotate-[0.8deg] bg-[repeating-linear-gradient(135deg,rgb(var(--margin))_0_14px,transparent_14px_28px,rgb(var(--pen))_28px_42px,transparent_42px_56px)] p-2.5 shadow-[0_30px_50px_-30px_rgba(0,0,0,0.5)]">
+            <div className="relative bg-sheet px-6 pb-10 pt-8 sm:px-12 sm:pb-12 sm:pt-10">
+              {/* Estampilla con el avatar y matasellos. */}
+              <div className="absolute right-5 top-5 rotate-3 sm:right-8 sm:top-7">
+                <div className="h-28 w-24 bg-marker/50 p-2 dark:bg-pen/20 outline-dashed outline-[3px] -outline-offset-2 outline-sheet sm:h-32 sm:w-28">
+                  <div className="flex h-full flex-col border-2 border-ink/80 bg-sheet/60">
+                    <div className="relative flex-1">
+                      <span className="absolute inset-0 bg-ink" style={lineArt} />
+                    </div>
+                    <p className="border-t-2 border-ink/80 text-center font-display text-[10px] font-extrabold leading-5 text-ink">
+                      BS. AS. ‘26
+                    </p>
+                  </div>
+                </div>
+                <div className="absolute -bottom-10 -left-16 hidden h-20 w-20 sm:grid -rotate-12 place-items-center rounded-full border-2 border-pen/60 text-center font-display text-[9px] font-bold uppercase leading-tight text-pen/70">
+                  Buenos
+                  <br />
+                  Aires
+                  <br />
+                  Argentina
+                </div>
+              </div>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-12">
-            <p className="text-lg leading-relaxed lg:col-span-5">
-              Hoy trabajo como developer, pero siempre estoy abierto a proyectos freelance y a
-              propuestas interesantes. Si tenés una idea, un proyecto o simplemente querés charlar,
-              escribime.
-            </p>
-
-            <div className="lg:col-span-6 lg:col-start-7">
-              <p className="eyebrow text-paper/50">Escribime a</p>
+              <p className="font-hand text-2xl text-pencil">Para:</p>
               <a
                 href={`mailto:${profile.email}`}
-                className="display mt-3 block break-all text-3xl text-paper underline decoration-paper/25 decoration-1 underline-offset-8 transition-colors hover:text-clay-light hover:decoration-clay-light sm:text-[2.6rem] sm:leading-tight"
+                className="title mt-1 block max-w-[calc(100%-7rem)] break-all text-[1.7rem] leading-tight underline decoration-pen/40 decoration-[3px] underline-offset-[6px] transition-colors hover:text-pen sm:max-w-[calc(100%-9rem)] sm:text-[2.6rem]"
               >
                 {profile.email}
               </a>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 text-sm">
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="inline-flex items-center gap-2 rounded-full border border-paper/25 px-4 py-2 text-paper transition hover:border-paper hover:bg-paper hover:text-ink"
-                >
+              <p className="mt-8 font-hand text-2xl text-pencil">De:</p>
+              <p className="font-hand text-3xl text-pen">vos, con una idea en mente</p>
+
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <a href={`mailto:${profile.email}`} className="btn-primary">
+                  Escribime
+                </a>
+                <button type="button" onClick={copyEmail} className="btn-secondary">
                   {copied ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />}
                   <span aria-live="polite">{copied ? "¡Copiado!" : "Copiar email"}</span>
                 </button>
-                {channels.map(({ label, href }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-paper underline decoration-paper/25 underline-offset-[5px] transition-colors hover:text-clay-light hover:decoration-clay-light"
-                  >
-                    {label}
+                <span className="flex gap-5 pl-1">
+                  <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1 text-sm">
+                    LinkedIn
                     <ArrowUpRightIcon className="h-3.5 w-3.5" />
                   </a>
-                ))}
+                  <a href={profile.socials.github} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1 text-sm">
+                    GitHub
+                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                  </a>
+                </span>
               </div>
             </div>
           </div>

@@ -2,63 +2,129 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Paleta de "cuaderno": de día, hoja clara y birome azul; de noche, hoja oscura bajo la lámpara. */
+:root {
+  --paper: 250 247 240;
+  --sheet: 255 255 252;
+  --ink: 24 27 38;
+  --graphite: 58 62 76;
+  --pencil: 112 114 126;
+  --pen: 36 68 170;
+  --margin: 222 96 88;
+  --marker: 255 226 92;
+  --rule: 36 68 170;
+  --rule-alpha: 0.11;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: 21 23 30;
+  --sheet: 31 34 43;
+  --ink: 240 236 226;
+  --graphite: 200 200 206;
+  --pencil: 140 144 158;
+  --pen: 150 180 255;
+  --margin: 236 116 106;
+  --marker: 196 150 20;
+  --rule: 150 180 255;
+  --rule-alpha: 0.07;
+  color-scheme: dark;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    color-scheme: light;
   }
 
   body {
-    @apply bg-paper font-sans text-ink-700 antialiased;
-    font-feature-settings: "ss01", "cv11";
-  }
-
-  /* Grano de papel muy sutil sobre todo el sitio. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: none;
-    opacity: 0.35;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    @apply bg-paper font-sans text-graphite antialiased transition-colors duration-300;
   }
 
   ::selection {
-    @apply bg-clay text-paper;
+    @apply bg-marker text-ink;
   }
 
   :focus-visible {
-    @apply rounded-sm outline-none ring-2 ring-clay ring-offset-2 ring-offset-paper;
+    @apply rounded-sm outline-none ring-2 ring-pen ring-offset-2 ring-offset-paper;
   }
 }
 
 @layer components {
-  .display {
-    @apply font-display tracking-[-0.02em] text-ink;
-    font-variation-settings: "opsz" 144, "SOFT" 50;
+  .title {
+    @apply font-display font-extrabold tracking-[-0.035em] text-ink;
+    font-variation-settings: "opsz" 96, "wdth" 88;
   }
 
-  .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500;
+  /* Hoja rayada de cuaderno con su margen rojo. */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgb(var(--rule) / var(--rule-alpha)) 31px,
+      rgb(var(--rule) / var(--rule-alpha)) 32px
+    );
+  }
+
+  /* Trazo de resaltador detrás de una palabra. */
+  .highlight {
+    @apply relative whitespace-nowrap;
+    background-image: linear-gradient(
+      100deg,
+      transparent 0.6%,
+      rgb(var(--marker) / 0.9) 2%,
+      rgb(var(--marker) / 0.75) 50%,
+      rgb(var(--marker) / 0.9) 96%,
+      transparent 98%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 42%;
+    background-position: 0 88%;
+    border-radius: 0.2em;
+    padding: 0 0.08em;
+    margin: 0 -0.08em;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200;
   }
 
+  /* Botón "impreso": sombra dura, se hunde al apretarlo. */
   .btn-primary {
-    @apply btn bg-ink text-paper hover:bg-clay;
+    @apply btn border-2 border-ink bg-ink text-paper shadow-[4px_4px_0_0_rgb(var(--pen))] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_rgb(var(--pen))] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_0_rgb(var(--pen))];
   }
 
-  .btn-outline {
-    @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper;
+  .btn-secondary {
+    @apply btn border-2 border-ink bg-sheet text-ink shadow-[4px_4px_0_0_rgb(var(--ink))] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_rgb(var(--ink))] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_0_rgb(var(--ink))];
   }
 
   .link {
-    @apply underline decoration-ink/25 decoration-1 underline-offset-[5px] transition-colors hover:text-clay hover:decoration-clay;
+    @apply font-medium text-ink underline decoration-pen/40 decoration-2 underline-offset-4 transition-colors hover:text-pen hover:decoration-pen;
+  }
+
+  /* Cinta de papel que sostiene fotos y fichas. */
+  .tape {
+    @apply pointer-events-none absolute h-6 w-24 bg-[#efe3c4]/80 shadow-sm dark:bg-[#cdbf9a]/60;
+    clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 4% 96%, 0 50%);
+  }
+}
+
+/* Trazos dibujados a mano: se dibujan cuando el bloque entra en pantalla. */
+.draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.is-visible .draw path,
+.draw-now path {
+  animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--draw-delay, 0.25s);
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -86,6 +152,10 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .draw path {
+    stroke-dashoffset: 0;
   }
 
   *,

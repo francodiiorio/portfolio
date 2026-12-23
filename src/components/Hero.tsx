@@ -1,75 +1,87 @@
 import { experience, profile, projects } from "@/data/portfolio";
 import Avatar from "./Avatar";
+import { Arrow, Check, CoffeeStain, Underline } from "./Doodles";
 import { ArrowDownIcon } from "./Icons";
 
 export default function Hero() {
   const years = Math.floor((Date.now() - experience.start.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
 
-  const facts = [
-    { label: "Experiencia", value: `${years}+ años` },
-    { label: "Hoy en", value: experience.company },
-    { label: "Proyectos propios", value: String(projects.length) },
-    { label: "Base", value: "Buenos Aires" },
+  const notes = [
+    `${years}+ años en ${experience.company}`,
+    `${projects.length} proyectos propios`,
+    ".NET · Angular · React · Azure",
   ];
 
   return (
-    <section id="inicio" className="relative pb-16 pt-28 sm:pt-36">
-      <div className="container">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="eyebrow animate-fade-up flex flex-wrap items-center gap-x-3 gap-y-1 text-ink">
-              <span>{profile.role}</span>
-              <span className="hidden h-px w-8 bg-ink/30 sm:block" />
-              <span className="text-ink-500">.NET · Angular · React · Azure</span>
-            </p>
+    <section id="inicio" className="ruled relative overflow-hidden pb-20 pt-28 sm:pt-36">
+      {/* Margen rojo del cuaderno. */}
+      <span
+        className="absolute inset-y-0 left-2.5 w-0.5 bg-margin/45 sm:left-[max(0.75rem,calc(50%-38.25rem))]"
+        aria-hidden
+      />
+      <CoffeeStain className="absolute -bottom-16 left-[38%] hidden w-56 rotate-12 opacity-80 dark:opacity-40 lg:block" />
 
-            <h1 className="display animate-fade-up mt-6 text-[3.3rem] font-normal leading-[0.95] [animation-delay:80ms] sm:text-7xl lg:text-[5.4rem]">
-              Hola, soy Franco.
-              <br />
-              Construyo apps <em className="whitespace-nowrap italic text-clay">a medida.</em>
-            </h1>
+      <div className="container relative grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
+          <p className="animate-fade-up origin-left -rotate-2 font-hand text-[1.9rem] leading-none text-pen">
+            ¡hola! soy
+          </p>
+          <h1 className="title animate-fade-up mt-2 text-[3.6rem] leading-[0.9] [animation-delay:80ms] sm:text-8xl lg:text-[6.6rem]">
+            Franco
+            <br />
+            <span className="relative inline-block">
+              Di Iorio
+              <Underline className="absolute -bottom-3 left-0 h-4 w-full text-margin draw-now [--draw-delay:0.9s]" />
+            </span>
+          </h1>
 
-            <p className="animate-fade-up mt-8 max-w-xl text-lg leading-relaxed text-ink-700 [animation-delay:160ms]">
-              Desarrollador full stack en Buenos Aires. Trabajo con las áreas usuarias, tomo las
-              decisiones de arquitectura y entrego aplicaciones web, móviles y soluciones de IA
-              generativa.
-            </p>
+          <p className="animate-fade-up mt-9 max-w-xl text-xl leading-relaxed text-graphite [animation-delay:160ms]">
+            Desarrollador full stack en Buenos Aires. Construyo apps{" "}
+            <span className="highlight font-semibold text-ink">a medida</span>: me siento con las áreas
+            usuarias, decido la arquitectura y entrego aplicaciones web, móviles y soluciones de IA
+            generativa.
+          </p>
 
-            <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 [animation-delay:240ms]">
-              <a href="#experiencia" className="btn-primary">
-                Ver mi trabajo
-                <ArrowDownIcon className="h-4 w-4" />
-              </a>
-              <a href={profile.cv} download="Franco Di Iorio - CV 2026.pdf" className="link text-sm font-medium text-ink">
-                Descargar CV
-              </a>
-              <a href={profile.socials.github} target="_blank" rel="noreferrer" className="link text-sm text-ink-500">
+          <div className="animate-fade-up mt-9 flex flex-wrap items-center gap-4 [animation-delay:240ms]">
+            <a href="#experiencia" className="btn-primary">
+              Ver mi trabajo
+              <ArrowDownIcon className="h-4 w-4" />
+            </a>
+            <a href={profile.cv} download="Franco Di Iorio - CV 2026.pdf" className="btn-secondary">
+              Descargar CV
+            </a>
+            <span className="flex gap-4 pl-1">
+              <a href={profile.socials.github} target="_blank" rel="noreferrer" className="link text-sm">
                 GitHub
               </a>
-              <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="link text-sm text-ink-500">
+              <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="link text-sm">
                 LinkedIn
               </a>
-            </div>
+            </span>
           </div>
 
-          <div className="animate-fade-up [animation-delay:200ms] lg:col-span-5">
-            <Avatar />
-          </div>
+          <ul className="animate-fade-up mt-10 space-y-1 font-hand text-[1.6rem] leading-snug text-pen [animation-delay:320ms]">
+            {notes.map((note, index) => (
+              <li key={note} className="flex items-center gap-2">
+                <Check
+                  className="draw-now h-6 w-6 shrink-0 text-margin"
+                  style={{ "--draw-delay": `${1.2 + index * 0.25}s` } as React.CSSProperties}
+                />
+                {note}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <dl className="animate-fade-up mt-16 grid grid-cols-2 border-t border-ink [animation-delay:320ms] lg:grid-cols-4">
-          {facts.map((fact, index) => (
-            <div
-              key={fact.label}
-              className={`py-5 ${index % 2 === 1 ? "border-l border-ink/15 pl-5" : "pr-5"} ${
-                index > 1 ? "border-t border-ink/15 lg:border-t-0" : ""
-              } ${index === 2 ? "lg:border-l lg:pl-5" : ""}`}
-            >
-              <dt className="eyebrow">{fact.label}</dt>
-              <dd className="display mt-2 text-2xl sm:text-3xl">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="animate-fade-up relative [animation-delay:200ms]">
+          <p className="absolute -top-4 left-2 z-10 hidden -rotate-6 font-hand text-2xl leading-tight text-pen sm:block lg:-left-6 lg:-top-8">
+            este soy yo
+            <br />
+            (versión dibujada)
+          </p>
+          <Arrow className="draw-now absolute left-24 top-10 z-10 hidden h-14 w-20 rotate-12 text-pen [--draw-delay:1.4s] sm:block lg:left-16 lg:top-6" />
+          <Avatar />
+        </div>
       </div>
     </section>
   );

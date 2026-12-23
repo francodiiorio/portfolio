@@ -2,12 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { projects } from "@/data/portfolio";
+import { CircleMark } from "./Doodles";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
 const ALL = "Todos";
 const filters = [ALL, "React", "TypeScript", "React Native", ".NET", "Node"];
+const tilts = [-2, 1.5, -1, 2, -1.5, 1];
 
 export default function Projects() {
   const [filter, setFilter] = useState(ALL);
@@ -18,27 +20,21 @@ export default function Projects() {
   );
 
   return (
-    <section id="proyectos" className="py-24 sm:py-32">
+    <section id="proyectos" className="relative overflow-hidden border-y-2 border-ink/10 bg-ink/[0.025] py-24 sm:py-32">
       <div className="container">
         <SectionHeading
-          index="02"
-          label="Proyectos personales"
-          aside={`${projects.length} proyectos`}
+          note="→ lo que hago por mi cuenta"
           title={
             <>
-              Cosas que construí <em className="italic text-clay">por mi cuenta</em>
+              Proyectos <span className="highlight">personales</span>
             </>
           }
-          intro="Fuera del trabajo con clientes: apps local-first en TypeScript, sistemas en .NET y mobile con React Native. Los que dicen “en vivo” se pueden probar ahora."
+          intro="Apps local-first en TypeScript, sistemas en .NET y mobile con React Native. Las que tienen el sello “online” se pueden probar ahora."
         />
 
         <Reveal>
-          <div
-            className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-ink/15 pb-3"
-            role="group"
-            aria-label="Filtrar por tecnología"
-          >
-            <span className="eyebrow mr-2">Filtrar</span>
+          <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2" role="group" aria-label="Filtrar por tecnología">
+            <span className="font-hand text-2xl text-pen">filtrar:</span>
             {filters.map((tech) => {
               const count =
                 tech === ALL ? projects.length : projects.filter((project) => project.tags.includes(tech)).length;
@@ -49,27 +45,28 @@ export default function Projects() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setFilter(tech)}
-                  className={`relative text-sm transition-colors ${
-                    selected ? "text-ink" : "text-ink-500 hover:text-ink"
+                  className={`relative px-1 py-1 text-[15px] font-semibold transition-colors ${
+                    selected ? "text-ink" : "text-pencil hover:text-ink"
                   }`}
                 >
                   {tech}
-                  <sup className="ml-0.5 font-mono text-[10px] text-clay">{count}</sup>
-                  <span
-                    className={`absolute -bottom-[13px] left-0 h-0.5 bg-clay transition-all duration-300 ${
-                      selected ? "w-full" : "w-0"
-                    }`}
-                  />
+                  <sup className="ml-0.5 font-hand text-base text-margin">{count}</sup>
+                  {selected && (
+                    <CircleMark
+                      key={tech}
+                      className="draw-now absolute -inset-x-3 -inset-y-1.5 h-[calc(100%+0.75rem)] w-[calc(100%+1.5rem)] text-pen [--draw-delay:0s]"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <div className="mt-14 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
           {visible.map((project, index) => (
             <Reveal key={`${filter}-${project.slug}`} delay={(index % 3) * 90} className="h-full">
-              <ProjectCard project={project} priority={index < 3 && filter === ALL} />
+              <ProjectCard project={project} tilt={tilts[index % tilts.length]} priority={index < 3 && filter === ALL} />
             </Reveal>
           ))}
         </div>

@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/portfolio";
 
-const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const display = Fraunces({
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
+  axes: ["opsz", "wdth"],
   display: "swap",
 });
+const hand = Caveat({ subsets: ["latin"], variable: "--font-hand", display: "swap" });
 const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -53,13 +53,24 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4efe6",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf7f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#15171e" },
+  ],
 };
+
+// Aplica el tema guardado (o el del sistema) antes de pintar, para que no parpadee.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+    <html
+      lang="es"
+      suppressHydrationWarning
+      className={`${sans.variable} ${display.variable} ${hand.variable} ${mono.variable}`}
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>
           <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
         </noscript>
