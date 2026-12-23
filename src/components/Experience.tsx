@@ -90,7 +90,7 @@ export default function Experience() {
               <PostIt color="yellow" rotate={2} className="max-w-sm">
                 <p className="font-hand text-[1.45rem] leading-snug">
                   Son proyectos para clientes, así que el código y los nombres quedan bajo
-                  confidencialidad. ¡Te cuento más en una charla!
+                  confidencialidad.
                 </p>
               </PostIt>
             </Reveal>
