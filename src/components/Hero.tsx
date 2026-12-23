@@ -13,7 +13,7 @@ export default function Hero() {
   ];
 
   return (
-    <section id="inicio" className="ruled relative overflow-hidden pb-20 pt-28 sm:pt-36">
+    <section id="inicio" className="ruled relative overflow-hidden pb-20 pt-24 sm:pt-32">
       {/* Margen rojo del cuaderno. */}
       <span
         className="absolute inset-y-0 left-2.5 w-0.5 bg-margin/45 sm:left-[max(0.75rem,calc(50%-38.25rem))]"
@@ -22,11 +22,12 @@ export default function Hero() {
       <CoffeeStain className="absolute -bottom-16 left-[38%] hidden w-56 rotate-12 opacity-80 dark:opacity-40 lg:block" />
 
       <div className="container relative grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <p className="animate-fade-up origin-left -rotate-2 font-hand text-[1.9rem] leading-none text-pen">
+        {/* Cada bloque ocupa múltiplos de 2rem (un renglón) para que el texto apoye sobre las líneas. */}
+        <div className="self-start">
+          <p className="animate-fade-up origin-left -rotate-2 font-hand text-[1.9rem] leading-8 text-pen">
             ¡hola! soy
           </p>
-          <h1 className="title animate-fade-up mt-2 text-[3.6rem] leading-[0.9] [animation-delay:80ms] sm:text-8xl lg:text-[6.6rem]">
+          <h1 className="title animate-fade-up mt-2 text-[3.6rem] leading-[3.5rem] [animation-delay:80ms] sm:text-[6rem] sm:leading-[5.5rem] lg:text-[6.6rem] lg:leading-[6.5rem]">
             Franco
             <br />
             <span className="relative inline-block">
@@ -35,14 +36,14 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="animate-fade-up mt-9 max-w-xl text-xl leading-relaxed text-graphite [animation-delay:160ms]">
+          <p className="animate-fade-up relative top-[0.4375rem] mt-10 max-w-xl text-xl leading-8 text-graphite [animation-delay:160ms]">
             Desarrollador full stack en Buenos Aires. Construyo apps{" "}
             <span className="highlight font-semibold text-ink">a medida</span>: me siento con las áreas
             usuarias, decido la arquitectura y entrego aplicaciones web, móviles y soluciones de IA
             generativa.
           </p>
 
-          <div className="animate-fade-up mt-9 flex flex-wrap items-center gap-4 [animation-delay:240ms]">
+          <div className="animate-fade-up mt-8 flex flex-wrap items-center gap-4 [animation-delay:240ms] [&>*]:h-12">
             <a href="#experiencia" className="btn-primary">
               Ver mi trabajo
               <ArrowDownIcon className="h-4 w-4" />
@@ -50,7 +51,7 @@ export default function Hero() {
             <a href={profile.cv} download="Franco Di Iorio - CV 2026.pdf" className="btn-secondary">
               Descargar CV
             </a>
-            <span className="flex gap-4 pl-1">
+            <span className="flex items-center gap-4 pl-1">
               <a href={profile.socials.github} target="_blank" rel="noreferrer" className="link text-sm">
                 GitHub
               </a>
@@ -60,11 +61,11 @@ export default function Hero() {
             </span>
           </div>
 
-          <ul className="animate-fade-up mt-10 space-y-1 font-hand text-[1.6rem] leading-snug text-pen [animation-delay:320ms]">
+          <ul className="animate-fade-up relative top-1.5 mt-12 font-hand text-[1.6rem] leading-8 text-pen [animation-delay:320ms]">
             {notes.map((note, index) => (
-              <li key={note} className="flex items-center gap-2">
+              <li key={note} className="flex items-start gap-2">
                 <Check
-                  className="draw-now h-6 w-6 shrink-0 text-margin"
+                  className="draw-now mt-1 h-6 w-6 shrink-0 text-margin"
                   style={{ "--draw-delay": `${1.2 + index * 0.25}s` } as React.CSSProperties}
                 />
                 {note}

@@ -61,9 +61,9 @@
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0,
-      transparent 31px,
-      rgb(var(--rule) / var(--rule-alpha)) 31px,
-      rgb(var(--rule) / var(--rule-alpha)) 32px
+      transparent calc(2rem - 1px),
+      rgb(var(--rule) / var(--rule-alpha)) calc(2rem - 1px),
+      rgb(var(--rule) / var(--rule-alpha)) 2rem
     );
   }
 
