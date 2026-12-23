@@ -2,7 +2,7 @@ export const profile = {
   name: "Franco Di Iorio",
   role: "Full Stack Developer",
   location: "Buenos Aires, Argentina",
-  email: "franco.diiorio5@gmail.com",
+  email: "nfdiiorio@gmail.com",
   cv: "/diioriocv.pdf",
   siteUrl: "https://portfolio-ts-sigma.vercel.app",
   socials: {
@@ -122,7 +122,7 @@ export const skillGroups = [
   },
   {
     title: "Cloud e IA",
-    items: ["Azure", "AI Foundry", "Azure OpenAI", "Document Intelligence", "Entra ID", "AD B2C", "MCP"],
+    items: ["Azure", "AI Foundry", "Azure OpenAI", "Document Intelligence", "Entra ID", "AD B2C", "Container Apps", "Blob Storage", "MCP"],
   },
   {
     title: "Datos y herramientas",
@@ -144,7 +144,7 @@ export const experience = {
   start: new Date(2024, 7, 1),
   location: "Buenos Aires, Argentina",
   summary:
-    "Llevo de punta a punta proyectos de software a medida para clientes de salud, finanzas, consumo masivo y servicios profesionales, varios en paralelo: relevamiento con el área usuaria, arquitectura, API en .NET, frontend en Angular o React y app móvil en .NET MAUI.",
+    "Hago consultoría de software para clientes de salud y finanzas, con varios proyectos en paralelo. Trabajo directamente con las áreas usuarias y llevo cada proyecto desde el relevamiento y el diseño de arquitectura hasta la implementación de APIs en .NET, frontends en Angular o React y apps móviles en .NET MAUI.",
   stack: [
     "C#",
     ".NET 8–10",
@@ -179,25 +179,33 @@ export const experience = {
       title: "Portal de datos para el sector financiero",
       area: "Finanzas",
       description:
-        "Como desarrollador principal, convertí un proceso manual en un portal que pide datos a unas 15 empresas con plantillas Excel versionadas. Un motor de validación en el servidor distingue errores de advertencias y reemplaza las macros.",
+        "Soy el desarrollador principal de un portal, hoy en desarrollo, que recopila datos de unas 15 empresas mediante plantillas Excel versionadas. Diseñé las validaciones en el servidor, que distinguen errores de advertencias y reemplazan las macros.",
       tags: ["Angular", ".NET 10", "Minimal APIs", "Azure SQL", "Blob Storage"],
     },
     {
-      title: "Notificaciones y aprobaciones",
+      title: "Servicio centralizado de notificaciones",
       area: "Plataforma",
       description:
-        "Diseñé desde cero un servicio central de notificaciones con scheduler y envío por email o webhook, ya en producción e integrado con dos sistemas, y una matriz de aprobaciones con reglas de negocio configurables.",
-      tags: [".NET", "Scheduler", "Webhooks", "Entra ID"],
+        "Diseñé y desarrollé un servicio de notificaciones programadas por email y webhook, ya en producción e integrado con dos sistemas.",
+      tags: [".NET", "Scheduler", "Webhooks", "Email"],
+    },
+    {
+      title: "Matriz de aprobaciones",
+      area: "Procesos",
+      description:
+        "Desarrollé desde cero una aplicación que clasifica proyectos y determina qué aprobaciones necesita cada uno según reglas de negocio configurables.",
+      tags: ["Angular", ".NET 10", "Reglas de negocio"],
     },
     {
       title: "Modernización de un sistema de gestión",
       area: "Migración",
       description:
-        "Migré el frontend de un sistema de proyectos y horas de Angular 16 a 21 y el backend a .NET 10, y adecué el código a los controles de seguridad de Veracode.",
+        "Migré un sistema de gestión de proyectos y horas de Angular 16 a 21, actualicé el backend a .NET 10 y adecué el código a los controles de seguridad de Veracode.",
       tags: ["Angular 21", ".NET 10", "Veracode"],
     },
   ] satisfies WorkHighlight[],
   more: [
+    "Documentación técnica, funcional y de usuario, y coordinación de entregas",
     "Tableros de Power BI con Power Query y DAX",
     "Mantenimiento de una plataforma legal multiempresa en Blazor",
     "Taller de adopción de IA para equipos de negocio",

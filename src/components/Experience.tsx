@@ -23,7 +23,7 @@ export default function Experience() {
 
         <div className="mt-16 grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           {/* Ficha de cartulina con la empresa. */}
-          <Reveal className="lg:sticky lg:top-24 lg:self-start">
+          <Reveal className="lg:self-start lg:[@media(min-height:960px)]:sticky lg:[@media(min-height:960px)]:top-24">
             <article className="relative -rotate-1 border-2 border-ink bg-sheet shadow-[6px_6px_0_0_rgb(var(--ink))]">
               <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-2" />
               <div className="border-b-2 border-margin/60 px-6 pb-3 pt-6">
