@@ -64,13 +64,13 @@ export default function Experience() {
               {experience.highlights.map((item, index) => (
                 <li key={item.title}>
                   <Reveal className="group grid grid-cols-[2.75rem_1fr] gap-x-3 border-b-2 border-dashed border-ink/15 pb-8 pt-6">
-                    <span className="font-hand text-5xl font-bold leading-none text-margin transition-transform group-hover:-rotate-12">
+                    <span className="self-start justify-self-start font-hand text-5xl font-bold leading-none text-margin transition-transform group-hover:-rotate-12">
                       {index + 1}.
                     </span>
                     <div>
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                         <h3 className="title text-2xl sm:text-[1.7rem]">{item.title}</h3>
-                        <span className="-rotate-2 font-hand text-xl text-pen">#{item.area.toLowerCase()}</span>
+                        <span className="-rotate-2 pr-1.5 font-hand text-xl text-pen">#{item.area.toLowerCase()}</span>
                       </div>
                       <p className="mt-3 max-w-2xl leading-relaxed">{item.description}</p>
                       <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tecnologías">

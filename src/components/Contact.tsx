@@ -52,7 +52,7 @@ export default function Contact() {
         {/* Sobre de correo aéreo. */}
         <Reveal className="mt-16">
           <div className="mx-auto max-w-4xl -rotate-[0.8deg] bg-[repeating-linear-gradient(135deg,rgb(var(--margin))_0_14px,transparent_14px_28px,rgb(var(--pen))_28px_42px,transparent_42px_56px)] p-2.5 shadow-[0_30px_50px_-30px_rgba(0,0,0,0.5)]">
-            <div className="relative bg-sheet px-6 pb-10 pt-8 sm:px-12 sm:pb-12 sm:pt-10">
+            <div className="relative bg-sheet px-6 pb-10 pt-[6.5rem] sm:px-12 sm:pb-12 sm:pt-10">
               {/* Estampilla con el avatar y matasellos. */}
               <div className="absolute right-5 top-5 rotate-3 sm:right-8 sm:top-7">
                 <div className="h-28 w-24 bg-marker/50 p-2 dark:bg-pen/20 outline-dashed outline-[3px] -outline-offset-2 outline-sheet sm:h-32 sm:w-28">
@@ -77,7 +77,7 @@ export default function Contact() {
               <p className="font-hand text-2xl text-pencil">Para:</p>
               <a
                 href={`mailto:${profile.email}`}
-                className="title mt-1 block max-w-[calc(100%-7rem)] break-all text-[1.7rem] leading-tight underline decoration-pen/40 decoration-[3px] underline-offset-[6px] transition-colors hover:text-pen sm:max-w-[calc(100%-9rem)] sm:text-[2.6rem]"
+                className="title mt-2 inline-block whitespace-nowrap text-[clamp(1.6rem,8.6vw,2.6rem)] leading-tight underline decoration-pen/40 decoration-[3px] underline-offset-[6px] transition-colors hover:text-pen sm:mt-1 sm:text-[2.6rem]"
               >
                 {profile.email}
               </a>

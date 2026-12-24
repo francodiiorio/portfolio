@@ -52,11 +52,10 @@ export default function About() {
                 propias en React y TypeScript, y estudio Ingeniería en Informática en UCEMA.
               </p>
               <div className="pt-2">
-                <p className="relative inline-block -rotate-3 font-hand text-6xl font-bold text-pen">
+                <p className="relative inline-block -rotate-3 pr-3 font-hand text-6xl font-bold text-pen">
                   Franco
                   <Underline className="absolute -bottom-2 left-0 h-3 w-full text-pen" />
                 </p>
-                <p className="mt-4 font-hand text-2xl text-pencil">P.D.: soy más de café que de mate.</p>
               </div>
             </Reveal>
 
