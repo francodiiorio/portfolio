@@ -166,6 +166,25 @@
   }
 }
 
+/* ---------- Cambio de tema: el nuevo se abre en círculo (ver components/ThemeToggle.tsx). ---------- */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after,
+.theme-switching body {
+  transition: none !important;
+}
+
 /* ---------- Al hacer scroll (ver components/Reveal.tsx). ---------- */
 
 .reveal {
