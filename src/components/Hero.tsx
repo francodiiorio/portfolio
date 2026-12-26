@@ -1,89 +1,92 @@
-import { experience, profile, projects } from "@/data/portfolio";
-import Avatar from "./Avatar";
-import { Arrow, Check, CoffeeStain, Underline } from "./Doodles";
-import { ArrowDownIcon } from "./Icons";
+import { education, experience, languages, profile } from "@/data/portfolio";
+import { DownloadIcon } from "./Icons";
+import Reveal from "./Reveal";
+
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
+
+const portrait: React.CSSProperties = {
+  WebkitMask: "url(/retrato.webp) no-repeat 50% 0 / 100% auto",
+  mask: "url(/retrato.webp) no-repeat 50% 0 / 100% auto",
+};
+
+// Lo que un reclutador busca primero, sin tener que recorrer la página.
+const facts = [
+  { term: "Rol actual", detail: ["Consultor full stack", `${experience.company}, desde 2024`] },
+  { term: "Especialidad", detail: [".NET, Angular y React", "IA generativa sobre Azure"] },
+  { term: "Formación", detail: [education[0].title, `UCEMA, ${education[0].status.toLowerCase()}`] },
+  { term: "Idiomas", detail: languages },
+];
 
 export default function Hero() {
-  const years = Math.floor((Date.now() - experience.start.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
-
-  const notes = [
-    `${years}+ años en ${experience.company}`,
-    `${projects.length} proyectos propios`,
-    ".NET · Angular · React · Azure",
-  ];
-
   return (
-    <section id="inicio" className="ruled relative overflow-hidden pb-20 pt-24 sm:pt-32">
-      {/* Margen rojo del cuaderno. */}
-      <span
-        className="absolute inset-y-0 left-2.5 w-0.5 bg-margin/45 sm:left-[max(0.75rem,calc(50%-38.25rem))]"
-        aria-hidden
-      />
-      <CoffeeStain className="absolute -bottom-16 left-[38%] hidden w-56 rotate-12 opacity-80 dark:opacity-40 lg:block" />
-
-      <div className="container relative grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-        {/* Cada bloque ocupa múltiplos de 2rem (un renglón) para que el texto apoye sobre las líneas. */}
-        <div className="self-start">
-          <p className="animate-fade-up origin-left -rotate-2 font-hand text-[1.9rem] leading-8 text-pen">
-            ¡hola! soy
-          </p>
-          <h1 className="title animate-fade-up mt-2 text-[3.6rem] leading-[3.5rem] [animation-delay:80ms] sm:text-[6rem] sm:leading-[5.5rem] lg:text-[6.6rem] lg:leading-[6.5rem]">
-            Franco
-            <br />
-            <span className="relative inline-block">
-              Di Iorio
-              <Underline className="absolute -bottom-3 left-0 h-4 w-full text-margin draw-now [--draw-delay:0.9s]" />
+    <section id="inicio" className="pt-[4.5rem]">
+      <div className="grid lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.25fr_1fr]">
+        <div className="flex flex-col justify-between gap-12 px-5 pb-12 pt-10 sm:px-8 sm:pt-16 lg:pb-14 lg:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))] lg:pr-14 lg:pt-20">
+          <h1 className="text-[clamp(2.7rem,6.3vw,6.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-ink">
+            <span className="line-mask">
+              <span style={delay(250)}>{profile.name}</span>
+            </span>
+            <span className="line-mask text-muted">
+              <span style={delay(340)}>Desarrollador</span>
+            </span>
+            <span className="line-mask text-muted">
+              <span style={delay(430)}>full stack</span>
             </span>
           </h1>
 
-          <p className="animate-fade-up relative top-[0.4375rem] mt-10 max-w-xl text-xl leading-8 text-graphite [animation-delay:160ms]">
-            Desarrollador full stack en Buenos Aires. Construyo apps{" "}
-            <span className="highlight font-semibold text-ink">a medida</span>: me siento con las áreas
-            usuarias, decido la arquitectura y entrego aplicaciones web, móviles y soluciones de IA
-            generativa.
-          </p>
-
-          <div className="animate-fade-up mt-8 flex flex-wrap items-center gap-4 [animation-delay:240ms] [&>*]:h-12">
-            <a href="#experiencia" className="btn-primary">
-              Ver mi trabajo
-              <ArrowDownIcon className="h-4 w-4" />
-            </a>
-            <a href={profile.cv} download="Franco Di Iorio - CV 2026.pdf" className="btn-secondary">
-              Descargar CV
-            </a>
-            <span className="flex items-center gap-4 pl-1">
-              <a href={profile.socials.github} target="_blank" rel="noreferrer" className="link text-sm">
-                GitHub
+          <div className="max-w-[34rem]">
+            <p className="enter text-pretty text-xl leading-normal sm:text-[1.375rem]" style={delay(650)}>
+              Trabajo en consultoría con clientes de salud y finanzas. Llevo cada proyecto desde el relevamiento con el
+              usuario hasta la puesta en producción, con .NET, Angular, React y Azure.
+            </p>
+            <div className="enter mt-9 flex flex-wrap items-center gap-x-7 gap-y-5" style={delay(760)}>
+              <a
+                href={profile.cv}
+                download="Franco Di Iorio - CV 2026.pdf"
+                className="btn bg-ink text-paper hover:bg-wine hover:text-white"
+              >
+                Descargar CV
+                <DownloadIcon className="h-5 w-5" />
               </a>
-              <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="link text-sm">
+              <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="link">
                 LinkedIn
               </a>
-            </span>
+              <a href={profile.socials.github} target="_blank" rel="noreferrer" className="link">
+                GitHub
+              </a>
+            </div>
           </div>
-
-          <ul className="animate-fade-up relative top-1.5 mt-12 font-hand text-[1.6rem] leading-8 text-pen [animation-delay:320ms]">
-            {notes.map((note, index) => (
-              <li key={note} className="flex items-start gap-2">
-                <Check
-                  className="draw-now mt-1 h-6 w-6 shrink-0 text-margin"
-                  style={{ "--draw-delay": `${1.2 + index * 0.25}s` } as React.CSSProperties}
-                />
-                {note}
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <div className="animate-fade-up relative [animation-delay:200ms]">
-          <p className="absolute -top-4 left-2 z-10 hidden -rotate-6 font-hand text-2xl leading-tight text-pen sm:block lg:-left-6 lg:-top-8">
-            este soy yo
-            <br />
-            (versión dibujada)
-          </p>
-          <Arrow className="draw-now absolute left-24 top-10 z-10 hidden h-14 w-20 rotate-12 text-pen [--draw-delay:1.4s] sm:block lg:left-16 lg:top-6" />
-          <Avatar />
+        <div className="panel-open relative h-[30rem] overflow-hidden bg-wine sm:h-[38rem] lg:h-auto">
+          <div className="portrait-drift absolute inset-0">
+            <div
+              role="img"
+              aria-label="Retrato en línea de Franco con una notebook en brazos"
+              className="portrait-draw absolute left-1/2 top-[9%] aspect-[1420/2004] w-[min(88%,27rem)] -translate-x-1/2 sm:w-[31rem] lg:h-[104%] lg:w-auto"
+            >
+              <div className="h-full w-full bg-rose" style={portrait} />
+            </div>
+          </div>
         </div>
       </div>
+
+      <Reveal className="shell" delay={100}>
+        <dl className="grid gap-x-8 gap-y-8 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
+          {facts.map((fact) => (
+            <div key={fact.term}>
+              <dt className="text-muted">{fact.term}</dt>
+              <dd className="mt-1.5 text-lg leading-snug text-ink">
+                {fact.detail.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
     </section>
   );
 }

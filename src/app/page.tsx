@@ -1,29 +1,27 @@
-import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
-import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Navbar from "@/components/Navbar";
-import Projects from "@/components/Projects";
+import Profile from "@/components/Profile";
+import Work from "@/components/Work";
 
 export default function Home() {
   return (
     <>
       <a
         href="#experiencia"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
       >
         Saltar al contenido
       </a>
-      <Navbar />
+      <Header />
       <main>
         <Hero />
         <Experience />
-        <Projects />
-        <About />
+        <Work />
+        <Profile />
         <Contact />
       </main>
-      <Footer />
     </>
   );
 }

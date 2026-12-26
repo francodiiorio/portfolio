@@ -6,10 +6,12 @@ type RevealProps = {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  /** "group" no se anima: solo avisa a sus hijos (.media, .rule) que ya se ven. */
+  variant?: "fade" | "group";
 };
 
-/** Hace aparecer su contenido la primera vez que entra en pantalla. */
-export default function Reveal({ children, className = "", delay = 0 }: RevealProps) {
+/** Marca su contenido como visible la primera vez que entra en pantalla. */
+export default function Reveal({ children, className = "", delay = 0, variant = "fade" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -32,8 +34,8 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
   return (
     <div
       ref={ref}
-      className={`reveal ${className}`}
-      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
+      className={`${variant === "fade" ? "reveal " : ""}${className}`}
+      style={{ "--delay": `${delay}ms` } as React.CSSProperties}
     >
       {children}
     </div>
